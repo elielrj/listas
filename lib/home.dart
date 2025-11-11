@@ -11,7 +11,6 @@ class _HomeState extends State<Home> {
   List _itens = [];
 
   void _carregarItens() {
-
     _itens.clear();
 
     for (int i = 0; i <= 10; i++) {
@@ -38,6 +37,32 @@ class _HomeState extends State<Home> {
             return ListTile(
               title: Text(_itens[index]['titulo']),
               subtitle: Text(_itens[index]['descricao']),
+              onTap: () {
+                showDialog(
+                    context: context,
+                    builder: (context) {
+                      return AlertDialog(
+                        title: Text("Título"),
+                        titlePadding: EdgeInsets.all(20),
+                        titleTextStyle:
+                            TextStyle(fontSize: 20, color: Colors.orange),
+                        content: Text("Conteúdo"),
+                        backgroundColor: Colors.greenAccent,
+                        actions: [
+                          TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("Sim")),
+                          TextButton(
+                              onPressed: () {
+                                Navigator.pop(context);
+                              },
+                              child: Text("Não")),
+                        ],
+                      );
+                    });
+              },
             );
           },
         ),
